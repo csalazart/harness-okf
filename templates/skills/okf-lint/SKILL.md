@@ -1,6 +1,8 @@
 ---
 name: okf-lint
 description: Health-check del cerebro OKF del proyecto (.harness/llm-wiki/) — contradicciones, páginas huérfanas, datos caducados, huecos. Usar periódicamente, tras varias ingestas, o al retomar el proyecto tras tiempo.
+context: fork
+allowed-tools: Read, Edit, Grep, Glob, Bash(node .harness/scripts/okf-check.js)
 ---
 
 # okf-lint — Health-check del cerebro

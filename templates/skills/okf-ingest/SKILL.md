@@ -1,6 +1,7 @@
 ---
 name: okf-ingest
 description: Integrar una fuente nueva en el cerebro OKF del proyecto (.harness/llm-wiki/). Usar cuando el usuario deposite un documento, artículo, PDF o URL y pida procesarlo/ingerirlo en el cerebro.
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # okf-ingest — Integrar una fuente en el cerebro

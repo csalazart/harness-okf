@@ -75,9 +75,8 @@ harness-okf/
 │   └── skills/                okf-ingest, okf-query, okf-lint
 └── scripts/
     ├── okf-check.js        validador de conformance (Node, sin dependencias)
-    └── okf-link-skills.js  publica los skills okf-* en .claude/.gemini/.agents
-                            (junction en Windows sin admin, symlink en mac/linux,
-                            fallback a copia)
+    └── okf-link-skills.js  copia los skills okf-* a .claude/.gemini
+                            (sin symlinks/junctions; registra .gitignore)
 ```
 
 ## Qué genera en el proyecto anfitrión

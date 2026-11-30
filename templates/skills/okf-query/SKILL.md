@@ -1,6 +1,7 @@
 ---
 name: okf-query
 description: Responder preguntas usando el cerebro OKF del proyecto (.harness/llm-wiki/) con citas, y archivar las respuestas valiosas como páginas Sintesis. Usar cuando el usuario pregunte algo sobre el dominio/conocimiento del proyecto.
+allowed-tools: Read, Write, Grep, Glob
 ---
 
 # okf-query — Consultar el cerebro

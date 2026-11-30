@@ -25,7 +25,7 @@ Trabaja por fases y **espera mi OK entre FASE B y FASE C**.
      SOLO añadirá `llm-wiki/`, skills `okf-*` y `scripts/okf-check.js` — está
      PROHIBIDO tocar `context/`, `knowledge/`, `STATE.md`, `workspaces/`, `logs/`
      o cualquier otra cosa del harness-kit.
-   - ¿Existen `.claude/`, `.gemini/`, `.agents/`? (para enlazar los skills).
+   - ¿Existen `.claude/`, `.gemini/`? (para copiar los skills).
    - ¿Hay Node disponible? (`node --version`) — necesario solo para `okf-check.js`.
 4. **Inventaría fuentes candidatas:** documentos ya presentes en el proyecto
    (PDFs, MDs de investigación, planes, specs, esquemas) que deberían entrar en
@@ -68,16 +68,15 @@ Genera desde `<harness-okf>/templates/`, rellenando TODOS los placeholders
    ← `templates/brain/categoria-index.md.template` (con el checklist de páginas
    candidatas de FASE B.6). Incluye `wiki/fuentes/index.md`.
 7. `.harness/llm-wiki/_templates/` ← copia los 5 de `templates/pages/`.
-8. **Skills:** copia cada skill de `templates/skills/` al formato carpeta:
+8. **Skills:** copia cada skill de `templates/skills/<nombre>/SKILL.md` (ya en formato carpeta, con frontmatter) a:
    `.harness/skills/okf-ingest/SKILL.md`, `.harness/skills/okf-query/SKILL.md`,
    `.harness/skills/okf-lint/SKILL.md`.
 9. **Scripts:** copia `<harness-okf>/scripts/okf-check.js` y
    `<harness-okf>/scripts/okf-link-skills.js` a `.harness/scripts/`.
-   Ejecuta `node .harness/scripts/okf-link-skills.js` — publica los skills en
-   las carpetas de los agentes detectados (`.claude/skills/`, `.gemini/skills/`,
-   `.agents/skills/`): usa junctions en Windows (sin permisos de admin) o
-   symlinks en macOS/Linux, con fallback a copia, y respeta los skills ajenos
-   y los enlaces que harness-kit ya hubiera creado. Debe terminar en
+   Ejecuta `node .harness/scripts/okf-link-skills.js` — **copia** los skills a
+   las carpetas de los agentes detectados (`.claude/skills/`, `.gemini/skills/`;
+   nunca symlinks/junctions ni `.agents/`), respeta los skills ajenos, sustituye
+   enlaces heredados por la copia y los registra en `.gitignore`. Debe terminar en
    `[SKILLS OK]`.
 10. **Registro en el agente** — es lo que hace que cualquier agente SEPA que el
     cerebro existe. Regla simple: **el contenido vive en AGENTS.md; CLAUDE.md
