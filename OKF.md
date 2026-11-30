@@ -1,6 +1,6 @@
 # Open Knowledge Format (OKF) — Contrato del harness-okf
 > Contrato de conocimiento del **proyecto anfitrión** donde se instala el cerebro.
-> Versión: 0.2 (basado en OKF v0.1 de Google Cloud + patrón LLM-Wiki de Karpathy) | Actualizado: 2026-07-11
+> Versión: 1.2.1 (basado en OKF v0.1 de Google Cloud + patrón LLM-Wiki de Karpathy) | Actualizado: 2026-10-21
 
 ---
 
@@ -41,7 +41,7 @@ páginas existentes, las contradicciones se marcan, la síntesis se acumula.
 Se usa `.harness/` como carpeta contenedora para convivir con `harness-kit`
 (herramienta hermana del mismo ecosistema), pero **harness-okf no lo requiere**:
 si `.harness/` no existe, el instalador la crea. Si existe, solo añade `llm-wiki/`
-y sus skills — nunca toca `context/`, `knowledge/`, `STATE.md` ni nada del harness.
+y sus scripts (los skills van a `.harness/skills/okf-*/` y se copian a `.claude/skills/`/`.gemini/skills/`) — nunca toca `context/`, `knowledge/`, `STATE.md` ni nada del harness.
 
 ### Las tres capas (patrón LLM-Wiki)
 
@@ -132,7 +132,7 @@ y `SecurityInvariant`; uno de investigación legal, `NormaLegal` y `Escenario`.
 ## 5. Operaciones (skills)
 
 El cerebro se mantiene con tres operaciones, instaladas como skills en
-`.harness/skills/`:
+`.harness/skills/okf-*/SKILL.md` (y copiadas, no enlazadas, en `.claude/skills/` y `.gemini/skills/`):
 
 | Skill | Qué hace |
 |---|---|
